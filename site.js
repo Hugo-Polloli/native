@@ -22,19 +22,19 @@ const reports = {
     ]
   },
   hsl:{
-    measure:'Speedup · total time ratio',
+    measure:'Speedup · geometric mean',
     charts:[
       {
-        title:'Optimization and linear solves',opponent:'MUMPS',subtitle:'IPOPT 3.14 · Ryzen 7 9800X3D · 1 thread',
+        title:'Optimization and linear solves',opponent:'MUMPS',subtitle:'IPOPT 3.14 · native-hsl MA57 8 threads · MUMPS 1 thread',
         max:3.5, divisions:7,
         groups:[['End to end','42 problems',1.93],['Linear solve','42 problems',2.86]],
-        caption:'All 42 problems pass. The linear solve runs <b>2.86× faster</b>, bringing the end-to-end speedup to 1.93×.'
+        caption:'All 42 problems pass on Ryzen 7 9800X3D. End-to-end speedup is <b>1.93×</b> with eight native-hsl threads and 1.62× with both solvers on one thread.'
       },
       {
-        title:'MA27 compatibility',opponent:'CoinHSL MA27',subtitle:'IPOPT 3.14 · Ryzen 7 9800X3D · 1 thread',
+        title:'MA57 vs CoinHSL MA27',opponent:'CoinHSL MA27',subtitle:'IPOPT 3.14 · native-hsl MA57 8 threads · MA27 1 thread',
         max:1.75, divisions:7,
         groups:[['Full suite','42 problems',1.09],['COPS physics','Subset',1.39]],
-        caption:'Across the full suite, native-hsl finishes <b>1.09× faster</b> in total wall time. The speedup reaches 1.39× on the COPS physics subset.'
+        caption:'On Ryzen 7 9800X3D, the geometric mean speedup over MA27 is <b>1.09×</b> with eight native-hsl threads. With both solvers on one thread, it is 0.92×.'
       }
     ],
     notes:[
